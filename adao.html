@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa do Mundo - Viva a Magia do Futebol</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="accessibility-bar" role="complementary" aria-label="Controles de Acessibilidade">
+        <button id="btn-contrast" aria-label="Alternar Alto Contraste">Alto Contraste</button>
+        <button id="btn-font-increase" aria-label="Aumentar tamanho do texto">A+</button>
+        <button id="btn-font-decrease" aria-label="Diminuir tamanho do texto">A-</button>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" aria-label="Copa do Mundo Home">MundoFut</a>
+            <nav class="nav-menu" aria-label="Navegação Principal">
+                <ul>
+                    <li><a href="#historia">História</a></li>
+                    <li><a href="#campeoes">Campeões</a></li>
+                    <li><a href="#curiosidades">Curiosidades</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-content scroll-reveal">
+                <h1 id="hero-title">A Magia da Copa do Mundo</h1>
+                <p>O maior espetáculo da Terra une nações, cria lendas e eterniza momentos no coração dos torcedores.</p>
+                <a href="#campeoes" class="btn-primary">Ver Campeões</a>
+            </div>
+        </section>
+
+        <section id="historia" class="section-padding scroll-reveal" aria-labelledby="historia-title">
+            <h2 id="historia-title" class="section-title">Momentos Históricos</h2>
+            
+            <div class="carousel" role="group" aria-roledescription="carrossel" aria-label="Grandes momentos da Copa">
+                <div class="carousel-inner" id="carousel-container">
+                    </div>
+                <button class="carousel-control prev" aria-label="Slide anterior" id="carousel-prev">&#10094;</button>
+                <button class="carousel-control next" aria-label="Próximo slide" id="carousel-next">&#10095;</button>
+            </div>
+        </section>
+
+        <section id="campeoes" class="section-padding bg-light scroll-reveal" aria-labelledby="campeoes-title">
+            <h2 id="campeoes-title" class="section-title">Maiores Campeões</h2>
+            <div class="grid-campeoes" id="grid-campeoes-container">
+                </div>
+        </section>
+
+        <section id="curiosidades" class="section-padding scroll-reveal" aria-labelledby="curiosidades-title">
+            <h2 id="curiosidades-title" class="section-title">Perguntas Frequentes & Curiosidades</h2>
+            <div class="accordion" id="accordion-container">
+                </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 MundoFut. Desenvolvido com foco em UX e Acessibilidade.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

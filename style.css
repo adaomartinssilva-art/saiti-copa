@@ -1,0 +1,297 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GLOBAIS E DESIGN SYSTEM
+   ========================================================================== */
+:root {
+    /* Cores */
+    --primary-color: #00703c;   /* Verde Copa */
+    --secondary-color: #f7a800; /* Amarelo Ouro */
+    --text-color: #222222;
+    --bg-color: #ffffff;
+    --bg-light: #f4f7f5;
+    --white: #ffffff;
+    
+    /* Layout & Componentes */
+    --radius: 8px;
+    --transition-smooth: all 0.3s ease;
+    
+    /* Fontes base */
+    --font-base: 1rem;
+}
+
+/* Modo de Alto Contraste */
+body.high-contrast {
+    --primary-color: #ffff00;
+    --secondary-color: #00ffff;
+    --text-color: #ffffff;
+    --bg-color: #000000;
+    --bg-light: #121212;
+    --white: #000000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: var(--font-base);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Foco acessível para navegação por teclado */
+*:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   BARRA DE ACESSIBILIDADE & HEADER
+   ========================================================================== */
+.accessibility-bar {
+    background-color: #111;
+    display: flex;
+    justify-content: flex-end;
+    padding: 5px 10px;
+    gap: 10px;
+}
+
+.accessibility-bar button {
+    background: #333;
+    color: #fff;
+    border: 1px solid #551111;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.main-header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-container {
+    display: flex;
+    flex-direction: column; /* Mobile-First */
+    align-items: center;
+    gap: 10px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+}
+
+.nav-menu a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   HERO & SEÇÕES GERAIS
+   ========================================================================== */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1200') no-repeat center center/cover;
+    color: white;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: #000;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: var(--radius);
+    margin-top: 20px;
+    transition: var(--transition-smooth);
+}
+
+.section-padding {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.bg-light {
+    background-color: var(--bg-light);
+    max-width: 100%;
+}
+
+/* ==========================================================================
+   COMPONENTE: CARROSSEL (HISTÓRIA)
+   ========================================================================== */
+.carousel {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.carousel-inner {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-item {
+    min-width: 100%;
+    background-color: var(--bg-light);
+    padding: 40px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    border-radius: 50%;
+}
+
+.carousel-control.prev { left: 10px; }
+.carousel-control.next { right: 10px; }
+
+/* ==========================================================================
+   COMPONENTE: GRID DE CAMPEÕES (ALTERE AS COLUNAS AQUI)
+   ========================================================================== */
+.grid-campeoes {
+    display: grid;
+    /* Mobile-first: 1 coluna por padrão */
+    grid-template-columns: repeat(1, 1fr); 
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card-campeao {
+    background-color: var(--white);
+    border: 1px solid #ddd;
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* ==========================================================================
+   COMPONENTE: ACORDEÃO (EXPANDABLES)
+   ========================================================================== */
+.accordion-item {
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+.accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    padding: 0 15px;
+}
+
+.accordion-panel p {
+    padding-bottom: 15px;
+}
+
+/* ==========================================================================
+   EFEITO: SCROLL REVEAL (ANIMAÇÃO)
+   ========================================================================== */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+.main-footer {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVIDADE)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+
+    /* Alteração do Grid de Campeões para telas maiores */
+    .grid-campeoes {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
